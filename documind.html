@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocuMind — Design Preview</title>
+<style>
+:root{--bg:#0a0e1b;--surface:#11182a;--surface2:#172139;--line:#26334f;--text:#f5f7ff;--muted:#9ba8c4;--purple:#a78bfa;--cyan:#67e8f9;--green:#8ee6bd;--shadow:0 22px 60px #0005}
+*{box-sizing:border-box}
+html{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{margin:0;background:radial-gradient(ellipse at 72% -10%,#24234b 0,transparent 34%),var(--bg);color:var(--text);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input{font:inherit}button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+.sidebar{background:#0d1425;border-right:1px solid var(--line);padding:23px 16px;display:flex;flex-direction:column;gap:27px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;letter-spacing:-.7px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(140deg,#b9a5ff,#63e5ed);display:grid;place-items:center;color:#12162b;font-size:19px;font-weight:900;box-shadow:0 5px 20px #a78bfa35}
+.workspace{border:1px solid #2b3854;background:#141e33;border-radius:12px;padding:11px 12px}.workspace small{display:block;color:#8492b0;font-size:10px}.workspace b{font-size:12px}
+.label{font-size:10px;text-transform:uppercase;letter-spacing:1.6px;color:#7785a5;font-weight:800;margin:0 8px 10px}
+.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aab5ce;text-align:left;padding:10px 11px;border-radius:9px;display:flex;gap:11px;align-items:center;font-size:12px}.nav button.active{background:linear-gradient(90deg,#29264e,#1b2540);color:white;box-shadow:inset 2px 0 #b7a2ff}.nav i{font-style:normal;color:#b9a7ff;font-size:16px;width:17px;text-align:center}
+.doclist{display:grid;gap:7px}.doc{display:flex;align-items:center;gap:9px;padding:9px;border:1px solid transparent;border-radius:10px;background:#121c30}.doc.active{border-color:#5b4b91;background:#1b2540}.file{width:29px;height:34px;border-radius:6px;background:#392d58;color:#d7c9ff;display:grid;place-items:center;font-size:9px;font-weight:900;flex:none}.doc b{display:block;font-size:10px;font-weight:650}.doc small{font-size:9px;color:#8290ad}
+.storage{margin-top:auto;border:1px solid var(--line);background:#111a2d;border-radius:12px;padding:12px}.storage b{font-size:10px}.storage p{font-size:9px;color:#8b98b4;margin:3px 0 9px}.meter{height:5px;background:#29334b;border-radius:8px;overflow:hidden}.meter span{display:block;width:38%;height:100%;background:linear-gradient(90deg,#a78bfa,#67e8f9)}
+main{min-width:0;padding:22px clamp(18px,4vw,55px) 48px;max-width:1500px;width:100%;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:42px}.crumb{font-size:11px;color:#8290ac}.crumb b{color:#e9edfa}.topright{display:flex;align-items:center;gap:14px;color:#aab5ce;font-size:10px}.status{display:flex;align-items:center;gap:6px;color:#91e8bd}.status:before{content:"";width:6px;height:6px;background:#76e5ad;border-radius:50%}.avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,#c4b5fd,#67e8f9);color:#101629;font-weight:900}
+.wrap{max-width:900px;margin:auto}.hero{margin-bottom:27px}.eyebrow{display:inline-flex;align-items:center;gap:7px;border:1px solid #514477;background:#211d3e;color:#d1c5ff;border-radius:30px;padding:5px 10px;font-size:9px;font-weight:800;letter-spacing:1.2px}.eyebrow span{width:6px;height:6px;border-radius:50%;background:#8ee6bd}h1{font-size:clamp(34px,5vw,53px);line-height:1.08;letter-spacing:-2.4px;margin:15px 0 10px}h1 em{font-style:normal;background:linear-gradient(90deg,#c4b5fd,#67e8f9);color:transparent;background-clip:text}.sub{font-size:13px;color:#a2aec8;max-width:600px;margin:0}
+.upload{display:flex;align-items:center;gap:13px;padding:16px 18px;border:1px dashed #5b5b91;border-radius:14px;background:linear-gradient(100deg,#191c3b,#121b30);margin:0 0 25px}.uploadicon{width:39px;height:39px;border-radius:11px;background:#302957;color:#d4c8ff;display:grid;place-items:center;font-size:22px;flex:none}.upload b{font-size:11px}.upload p{font-size:9px;color:#929fba;margin:2px 0 0}.upload button{margin-left:auto;border:0;border-radius:8px;background:#b8a5ff;color:#17152a;font-weight:800;font-size:10px;padding:9px 13px}
+.tabs{display:flex;gap:5px;border-bottom:1px solid var(--line);margin:0 0 21px}.tabs button{border:0;background:transparent;color:#8290ac;padding:10px 14px;font-size:10px;border-bottom:2px solid transparent}.tabs button.active{color:#e8e1ff;border-color:#b5a0ff}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.75fr);gap:17px}.card{border:1px solid var(--line);background:linear-gradient(145deg,#151e33,#10182a);border-radius:15px;padding:17px;box-shadow:var(--shadow)}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.cardhead h2{font-size:12px;margin:0}.muted{color:#8794b0;font-size:9px}.pill{font-size:9px;border:1px solid #315344;background:#142d29;color:#a4edc7;padding:4px 8px;border-radius:20px}
+.promptlist{display:grid;gap:7px;margin:10px 0 17px}.prompt{border:1px solid #2a3855;background:#17233a;border-radius:9px;padding:9px 10px;color:#c4cce0;text-align:left;font-size:10px}.prompt:hover{border-color:#9b85ee}
+.asklabel{display:block;color:#dfe5f6;font-size:10px;font-weight:700;margin:15px 0 7px}.askbox{display:flex;gap:7px;padding:6px;border:1px solid #455271;border-radius:10px;background:#0d1527}.askbox input{min-width:0;flex:1;background:transparent;border:0;outline:0;color:white;padding:7px;font-size:10px}.askbox input::placeholder{color:#71809e}.askbox button{border:0;border-radius:7px;background:#b9a6ff;color:#17152a;font-size:10px;font-weight:800;padding:8px 13px}
+.answer{margin-top:17px;border-top:1px solid #293650;padding-top:14px}.answer p{font-size:10px;color:#c4cce0;margin:0 0 12px}.cite{display:inline-flex;gap:6px;align-items:center;border:1px solid #4a4171;background:#242142;color:#d8ceff;border-radius:7px;padding:5px 7px;font-size:9px;margin:2px 4px 2px 0}.cite b{color:white}
+.source{display:flex;align-items:center;gap:10px;border:1px solid #2b3956;background:#0e1729;border-radius:10px;padding:10px;margin-top:12px}.source .file{width:27px;height:32px}.source b{font-size:9px;display:block}.source small{font-size:8px;color:#8390ad}.page{margin-left:auto;color:#c7b9ff;font-size:9px;font-weight:800;white-space:nowrap}
+.rightcol{display:grid;align-content:start;gap:12px}.stat{display:flex;align-items:center;gap:10px}.staticon{width:32px;height:32px;border-radius:9px;background:#252344;color:#c6b7ff;display:grid;place-items:center}.stat b{display:block;font-size:10px}.stat small{color:#8996b1;font-size:8px}.docrow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #26334d}.docrow:last-child{border:0}.docrow b{font-size:9px}.docrow small{display:block;color:#8290ac;font-size:8px}.pages{color:#bbaaff;font-size:8px}
+.reader{margin-top:16px;display:flex;gap:13px;align-items:center;padding:12px;border:1px solid #33415f;border-radius:11px;background:#10192b}.paper{height:70px;width:53px;background:#e9e8e2;border-radius:3px;padding:9px 6px;flex:none;box-shadow:4px 4px 0 #27344c}.paper span{display:block;height:3px;background:#aeb4bd;margin-bottom:5px;border-radius:2px}.paper span:nth-child(3){background:#a78bfa;height:7px}.reader b{font-size:9px;display:block}.reader small{font-size:8px;color:#8996b1}.openpage{margin-left:auto;color:#c9baff;font-size:9px;font-weight:800;white-space:nowrap}
+.note{text-align:center;color:#64718f;font-size:9px;margin:25px 0 0}
+
+/* Typography refinement */
+body{font-family:Inter,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.005em}
+.brand{font-size:21px;letter-spacing:-.8px;font-weight:800}
+.label{font-size:10px;letter-spacing:1.45px}
+.nav button{font-size:12px;font-weight:550;letter-spacing:.01em}
+.doc b{font-size:11px;letter-spacing:-.12px;line-height:1.35}
+.doc small{font-size:9.5px;letter-spacing:.01em}
+.crumb{font-size:11px;letter-spacing:.015em}
+.eyebrow{font-size:9px;letter-spacing:1.15px}
+h1{font-weight:760;letter-spacing:-2.1px;line-height:1.1}
+.sub{font-size:13.5px;line-height:1.75;letter-spacing:.005em}
+.upload b{font-size:12px;letter-spacing:-.1px}
+.upload p{font-size:10px;line-height:1.55}
+.tabs button{font-size:10px;font-weight:650;letter-spacing:.025em}
+.cardhead h2{font-size:12.5px;font-weight:720;letter-spacing:-.15px}
+.prompt{font-size:10.5px;font-weight:520;line-height:1.45}
+.asklabel{font-size:10.5px;font-weight:700}
+.askbox input{font-size:11px;letter-spacing:.005em}
+.askbox button{font-size:10.5px;font-weight:750}
+.answer p{font-size:11px;line-height:1.75;letter-spacing:.005em}
+.cite{font-size:9.5px;font-weight:550}
+.source b{font-size:10px;font-weight:700}
+.source small{font-size:9px}
+.page{font-size:9px;letter-spacing:.045em}
+.stat b,.docrow b{font-size:10.5px;font-weight:700}
+.stat small,.docrow small{font-size:9px}
+.note{font-size:9px;letter-spacing:.07em}
+
+
+/* Readability pass: enlarge supporting text while keeping the hero title unchanged */
+.nav button{font-size:13px}
+.doc b{font-size:12px}
+.doc small{font-size:10.5px}
+.workspace small{font-size:10.5px}
+.workspace b{font-size:13px}
+.label{font-size:11px}
+.crumb{font-size:12px}
+.topright{font-size:11px}
+.sub{font-size:15px;line-height:1.75}
+.upload b{font-size:13px}
+.upload p{font-size:11.5px}
+.upload button{font-size:11px;padding:10px 15px}
+.tabs button{font-size:11px}
+.cardhead h2{font-size:14px}
+.muted{font-size:10px}
+.prompt{font-size:12px;padding:10px 12px}
+.asklabel{font-size:12px}
+.askbox input{font-size:13px}
+.askbox button{font-size:12px}
+.answer p{font-size:13px;line-height:1.8}
+.cite{font-size:10.5px;padding:6px 9px}
+.source b{font-size:11.5px}
+.source small{font-size:10px}
+.page{font-size:10px}
+.stat b,.docrow b{font-size:12px}
+.stat small,.docrow small{font-size:10px}
+.storage b{font-size:11px}
+.storage p{font-size:10px}
+.note{font-size:10px}
+
+
+/* Match the original DocuMind demo's clean, familiar sans-serif typography */
+body{font-family:Arial,Helvetica,sans-serif;letter-spacing:0}
+.brand{font-size:21px;font-weight:700;letter-spacing:-.35px}
+.nav button{font-size:14px;font-weight:600}
+.label{font-size:11px;letter-spacing:.7px}
+.doc b{font-size:13px;font-weight:700}
+.doc small{font-size:11px}
+.crumb{font-size:13px}
+.topright{font-size:12px}
+h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(36px,4.2vw,49px);font-weight:700;letter-spacing:-1.5px;line-height:1.16}
+.sub{font-size:17px;line-height:1.65}
+.eyebrow{font-size:10px;letter-spacing:.8px}
+.upload b{font-size:14px}
+.upload p{font-size:12px}
+.upload button{font-size:12px}
+.tabs button{font-size:12px}
+.cardhead h2{font-size:15px}
+.muted{font-size:11px}
+.prompt{font-size:13px;line-height:1.5}
+.asklabel{font-size:13px}
+.askbox input{font-size:14px}
+.askbox button{font-size:13px}
+.answer p{font-size:14px;line-height:1.7}
+.cite{font-size:11px}
+.source b{font-size:12px}
+.source small{font-size:10px}
+.page{font-size:10px}
+.stat b,.docrow b{font-size:12px}
+.stat small,.docrow small{font-size:10px}
+.note{font-size:10px;letter-spacing:.04em}
+
+@media(max-width:780px){.shell{grid-template-columns:1fr}.sidebar{padding:13px 15px;gap:12px;border-right:0;border-bottom:1px solid var(--line)}.brand{font-size:17px}.workspace,.storage{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px;font-size:10px}.label{display:none}.doclist{display:flex;overflow:auto}.doc{min-width:150px;padding:7px}.top{margin-bottom:28px}.grid{grid-template-columns:1fr}.rightcol{grid-template-columns:1fr 1fr}.main{padding:18px 16px 35px}}
+@media(max-width:480px){h1{letter-spacing:-1.5px}.topright .status{display:none}.upload{flex-wrap:wrap}.upload button{margin-left:52px}.rightcol{grid-template-columns:1fr}.tabs button{padding:9px 8px;font-size:9px}.card{padding:13px}.source{align-items:flex-start}.page{font-size:8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">D</div>DocuMind</div>
+  <div class="workspace"><small>WORKSPACE</small><b>My documents　⌄</b></div>
+  <section><p class="label">Workspace</p><nav class="nav" aria-label="Main navigation"><button class="active"><i>⌂</i>Ask documents</button><button><i>▤</i>Document library</button><button><i>◷</i>Recent activity</button></nav></section>
+  <section><p class="label">Your documents · 3</p><div class="doclist">
+    <div class="doc active"><div class="file">PDF</div><div><b>Scholarship guidelines</b><small>6 pages · Updated today</small></div></div>
+    <div class="doc"><div class="file">PDF</div><div><b>Leave policy</b><small>4 pages · Sample file</small></div></div>
+    <div class="doc"><div class="file">PDF</div><div><b>Hostel rules</b><small>4 pages · Sample file</small></div></div>
+  </div></section>
+  <div class="storage"><b>LIBRARY STORAGE</b><p>3 sample documents · 14 pages</p><div class="meter"><span></span></div></div>
+</aside>
+<main>
+  <header class="top"><div class="crumb">Workspace　/　<b>Ask documents</b></div><div class="topright"><span class="status">All systems ready</span><div class="avatar">S</div></div></header>
+  <div class="wrap">
+    <section class="hero"><div class="eyebrow"><span></span> YOUR DOCUMENT KNOWLEDGE SPACE</div><h1>Make your documents<br><em>work smarter for you.</em></h1><p class="sub">Ask naturally. Get clear answers grounded in your files, with page-level sources you can open and verify.</p></section>
+    <section class="upload"><div class="uploadicon">＋</div><div><b>Your knowledge, all in one place</b><p>Add documents to ask questions and find information faster.</p></div><button type="button">＋ Add documents</button></section>
+    <div class="tabs" aria-label="Preview sections"><button class="active">01　Ask</button><button>02　Answer</button><button>03　Open source</button></div>
+    <section class="grid">
+      <div class="card">
+        <div class="cardhead"><h2>What would you like to know?</h2><span class="muted">SAMPLE PROMPTS</span></div>
+        <div class="promptlist"><button class="prompt">What are the eligibility requirements?</button><button class="prompt">Which deadlines should I know about?</button><button class="prompt">Summarise the key rules in this document.</button></div>
+        <label class="asklabel" for="question">Ask your documents</label>
+        <div class="askbox"><input id="question" placeholder="Type a question about your documents…" aria-label="Ask your documents"><button type="button">Ask ↗</button></div>
+        <div class="answer">
+          <div class="cardhead"><h2>Example answer</h2><span class="pill">Grounded response</span></div>
+          <p>Applicants should review the eligibility criteria before submitting an application. The guidelines outline the required documents, submission window and conditions that may make an application ineligible.</p>
+          <div><span class="cite"><b>[1]</b> Scholarship guidelines · p. 2</span><span class="cite"><b>[2]</b> Scholarship guidelines · p. 4</span><span class="cite"><b>[3]</b> Scholarship guidelines · p. 5</span></div>
+          <div class="source"><div class="file">PDF</div><div><b>Scholarship guidelines.pdf</b><small>Eligibility criteria · Source reference</small></div><span class="page">PAGE 2 ↗</span></div>
+        </div>
+      </div>
+      <aside class="rightcol">
+        <div class="card"><div class="cardhead"><h2>Your workspace</h2><span class="muted">OVERVIEW</span></div>
+          <div class="stat"><div class="staticon">▤</div><div><b>3 documents</b><small>Ready to explore</small></div></div>
+          <div class="stat" style="margin-top:13px"><div class="staticon">▧</div><div><b>14 pages</b><small>Across your library</small></div></div>
+          <div class="stat" style="margin-top:13px"><div class="staticon">✧</div><div><b>Page-linked answers</b><small>Sources you can verify</small></div></div>
+        </div>
+        <div class="card"><div class="cardhead"><h2>Recently added</h2><span class="muted">VIEW ALL</span></div>
+          <div class="docrow"><div><b>Scholarship guidelines</b><small>PDF document</small></div><span class="pages">6 PAGES</span></div>
+          <div class="docrow"><div><b>Leave policy</b><small>PDF document</small></div><span class="pages">4 PAGES</span></div>
+          <div class="docrow"><div><b>Hostel rules</b><small>PDF document</small></div><span class="pages">4 PAGES</span></div>
+        </div>
+        <div class="card"><div class="cardhead"><h2>Source preview</h2><span class="muted">CITATION [1]</span></div>
+          <div class="reader"><div class="paper"><span></span><span></span><span></span><span></span><span></span><span></span></div><div><b>Scholarship guidelines</b><small>Eligibility section<br>Highlighted reference</small></div><span class="openpage">PAGE 2 ↗</span></div>
+        </div>
+      </aside>
+    </section>
+    <p class="note">DESIGN PREVIEW · Made-up sample content · Static concept, not connected to a backend</p>
+  </div>
+</main>
+</div>
+</body>
+</html>
